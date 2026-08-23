@@ -40,7 +40,9 @@ class WindowManipulationObservers {
     private var observers: [pid_t: AXObserver] = [:]
     private var runningApplicationsObservation: NSKeyValueObservation?
     private var debouncedTasks: [String: Task<Void, Never>] = [:]
-    var cacheUpdateWorkItem: (workItem: DispatchWorkItem, hasStateAdjustment: Bool, needsValidation: Bool)?
+    // Keyed by pid: a single shared slot let any app's event cancel another app's pending
+    // destroy validation, leaving its closed window cached until the next purify.
+    private var cacheUpdateWorkItems: [pid_t: (workItem: DispatchWorkItem, hasStateAdjustment: Bool, needsValidation: Bool, token: UUID)] = [:]
     var updateDateTimeWorkItem: DispatchWorkItem?
     private func debounce(key: String, delay: TimeInterval = windowProcessingDebounceInterval, operation: @escaping () async -> Void) {
         debouncedTasks[key]?.cancel()
@@ -463,14 +465,30 @@ class WindowManipulationObservers {
                                    validate: Bool = false,
                                    stateAdjustment: (() -> (inout Set<WindowInfo>) -> Void)? = nil)
     {
-        let inheritedValidation = cacheUpdateWorkItem?.needsValidation ?? false
+        // Reached from the AX queue and, for app-hidden events, from main; the pending-item
+        // table is only ever touched on the AX queue.
+        axObserverWorkQueue.async { [weak self] in
+            self?.scheduleCacheUpdate(element: element, app: app, notification: notification, validate: validate, stateAdjustment: stateAdjustment)
+        }
+    }
 
-        if cacheUpdateWorkItem?.hasStateAdjustment != true {
-            cacheUpdateWorkItem?.workItem.cancel()
+    private func scheduleCacheUpdate(element: AXUIElement,
+                                     app: NSRunningApplication,
+                                     notification: String,
+                                     validate: Bool,
+                                     stateAdjustment: (() -> (inout Set<WindowInfo>) -> Void)?)
+    {
+        let pid = app.processIdentifier
+        let pending = cacheUpdateWorkItems[pid]
+        let inheritedValidation = pending?.needsValidation ?? false
+
+        if pending?.hasStateAdjustment != true {
+            pending?.workItem.cancel()
         }
 
         let effectiveValidate = validate || inheritedValidation
         let hasStateAdjustment = stateAdjustment != nil
+        let token = UUID()
         let workItem = DispatchWorkItem { [weak self] in
             guard let self else { return }
             DebugLogger.measure("updateWindowCache", details: "App: \(app.localizedName ?? "Unknown"), Notification: \(notification), Validate: \(effectiveValidate)") {
@@ -487,9 +505,12 @@ class WindowManipulationObservers {
                     }
                 }
             }
-            cacheUpdateWorkItem = nil
+            // An uncancelled older item must not clear the slot of a newer one for this pid.
+            if cacheUpdateWorkItems[pid]?.token == token {
+                cacheUpdateWorkItems.removeValue(forKey: pid)
+            }
         }
-        cacheUpdateWorkItem = (workItem, hasStateAdjustment, effectiveValidate)
+        cacheUpdateWorkItems[pid] = (workItem, hasStateAdjustment, effectiveValidate, token)
         axObserverWorkQueue.asyncAfter(deadline: .now() + windowProcessingDebounceInterval, execute: workItem)
     }
 

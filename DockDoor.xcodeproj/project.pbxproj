@@ -54,6 +54,7 @@
 		555110B7F7B99C7BD510DBC7 /* NativeTabGroupingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D00D4B366E3CF5338182E065 /* NativeTabGroupingTests.swift */; };
 		55FCF34F93B7487D989A978E /* WindowGestureRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEE73780A94048F0811D6015 /* WindowGestureRecognizer.swift */; };
 		5B2D3F0C6E7A4B1C9D4E3F20 /* EventTapThread.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1C2E9B4D5F4A0B8C3D2E1F /* EventTapThread.swift */; };
+		63547C1081E348B6BEF36F33 /* WindowLivenessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E7326FD7D754B51A9673B86 /* WindowLivenessTests.swift */; };
 		5BCC969779654E67A6386C12FC709616 /* Glow.wav in Resources */ = {isa = PBXBuildFile; fileRef = D924F5BAEF564CC1AF84527876E14356 /* Glow.wav */; };
 		5C1867B80C2F46948F5C6336 /* SupportLinksSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F2844BF18EB4D089A62A368 /* SupportLinksSection.swift */; };
 		5E55EE57430C4695BD7681A73BF3BF9D /* AdvancedSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B056906A7ACD4903BD5E1627B359AE2C /* AdvancedSettingsView.swift */; };
@@ -139,6 +140,7 @@
 		BB3D6EB02C84E58400FFE584 /* NSScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3D6EAF2C84E58000FFE584 /* NSScreen.swift */; };
 		BB44474F2C507F950047EB92 /* LimitedTaskGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB44474E2C507F920047EB92 /* LimitedTaskGroup.swift */; };
 		BB49747D2E81CE5100308326 /* WindowSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB49747C2E81CE5100308326 /* WindowSeeder.swift */; };
+		F596FFA205FD4A74A9BFF75A /* WindowLiveness.swift in Sources */ = {isa = PBXBuildFile; fileRef = D936A27F64EB43BD9F40C341 /* WindowLiveness.swift */; };
 		BB49747E2F01AB0100308326 /* WindowOrderPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB49747D2F01AB0100308326 /* WindowOrderPersistence.swift */; };
 		BB49747F2E81D30F00308326 /* CGWindowID.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB49747E2E81D30F00308326 /* CGWindowID.swift */; };
 		BB4B444B2C372A4E006680DC /* WindowPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB4B444A2C372A4C006680DC /* WindowPreview.swift */; };
@@ -389,6 +391,7 @@
 		BB3D6EAF2C84E58000FFE584 /* NSScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NSScreen.swift; sourceTree = "<group>"; };
 		BB44474E2C507F920047EB92 /* LimitedTaskGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LimitedTaskGroup.swift; sourceTree = "<group>"; };
 		BB49747C2E81CE5100308326 /* WindowSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowSeeder.swift; sourceTree = "<group>"; };
+		D936A27F64EB43BD9F40C341 /* WindowLiveness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowLiveness.swift; sourceTree = "<group>"; };
 		BB49747D2F01AB0100308326 /* WindowOrderPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowOrderPersistence.swift; sourceTree = "<group>"; };
 		BB49747E2E81D30F00308326 /* CGWindowID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CGWindowID.swift; sourceTree = "<group>"; };
 		BB4B444A2C372A4C006680DC /* WindowPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowPreview.swift; sourceTree = "<group>"; };
@@ -467,6 +470,7 @@
 		CC5D1784E68A4052A122B9019AA9C150 /* WidgetHoverContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetHoverContainer.swift; sourceTree = "<group>"; };
 		D00D4B366E3CF5338182E065 /* NativeTabGroupingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeTabGroupingTests.swift; sourceTree = "<group>"; };
 		D472118E65414972AEE40B2D /* TrackpadSwitcherSwipeSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackpadSwitcherSwipeSection.swift; sourceTree = "<group>"; };
+		0E7326FD7D754B51A9673B86 /* WindowLivenessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowLivenessTests.swift; sourceTree = "<group>"; };
 		D4E5F6789012345678901234 /* ActiveAppIndicatorDockDetection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveAppIndicatorDockDetection.swift; sourceTree = "<group>"; };
 		D924F5BAEF564CC1AF84527876E14356 /* Glow.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = Glow.wav; sourceTree = "<group>"; };
 		DA97BC625E094A429CF11C26F54C3418 /* SettingsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTab.swift; sourceTree = "<group>"; };
@@ -683,6 +687,7 @@
 				49E6B5DEC1D045BFBAE71564 /* WindowGestureResolverTests.swift */,
 				57D1951BF6F040FF89F832F8 /* WindowPositionRectTests.swift */,
 				22AC6332C434450F9FF53CF3 /* ScreenReservationTests.swift */,
+				0E7326FD7D754B51A9673B86 /* WindowLivenessTests.swift */,
 			);
 			path = DockDoorTests;
 			sourceTree = "<group>";
@@ -974,6 +979,7 @@
 				BB2106732E830EC5002F87D6 /* WindowDiscoveryShared.swift */,
 				BD29B399A3A1419CB7571988 /* LauncherShortcutResolver.swift */,
 				BB49747C2E81CE5100308326 /* WindowSeeder.swift */,
+				D936A27F64EB43BD9F40C341 /* WindowLiveness.swift */,
 				BB49747D2F01AB0100308326 /* WindowOrderPersistence.swift */,
 				BBB023AC2EDCCB9100317CF4 /* WindowInfo.swift */,
 				A3DF9E4E1388ECA326113A84 /* NativeTabGrouping.swift */,
@@ -1201,6 +1207,7 @@
 				FBF8A3761BBB44ADA589043B /* WindowGestureResolverTests.swift in Sources */,
 				C91D81FAF6744A248A3130AC /* WindowPositionRectTests.swift in Sources */,
 				7B0C516C06C44C8B87621ABD /* ScreenReservationTests.swift in Sources */,
+				63547C1081E348B6BEF36F33 /* WindowLivenessTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1387,6 +1394,7 @@
 				DB8BDF88C55D471D891F3B8C /* WindowActionCatalog.swift in Sources */,
 				2A8C8DBD14E84871BD3812AB /* WindowActionsMenuController.swift in Sources */,
 				BB49747D2E81CE5100308326 /* WindowSeeder.swift in Sources */,
+				F596FFA205FD4A74A9BFF75A /* WindowLiveness.swift in Sources */,
 				BB49747E2F01AB0100308326 /* WindowOrderPersistence.swift in Sources */,
 				BB638F202E0218F00010077D /* CalendarEventRow.swift in Sources */,
 				BB6D81962DF75CA100DB64E4 /* SimpleProgressBar.swift in Sources */,

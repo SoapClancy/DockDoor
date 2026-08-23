@@ -361,10 +361,24 @@ extension WindowUtil {
     /// Reads cached windows for an app without triggering any SCK/AX fetches.
     /// Returns immediately with whatever is in cache, sorted by the given context.
     static func readCachedWindows(for pid: pid_t, sortedBy context: WindowFetchContext = .dockPreview) -> [WindowInfo] {
-        let cached = deduplicatedByWindowID(desktopSpaceWindowCacheManager.readCache(pid: pid).filter {
+        let live = evictDelistedWindows(from: Array(desktopSpaceWindowCacheManager.readCache(pid: pid)))
+        let cached = deduplicatedByWindowID(Set(live.filter {
             WindowOwnerResolver.ownerBelongsToDisplayApp($0.ownerApp, displayApp: $0.app)
-        })
+        }))
         return sortWindows(cached, for: context)
+    }
+
+    // Destroy validations can be dropped and discovery can race termination, so reads evict
+    // anything the WindowServer no longer lists instead of trusting the cache alone.
+    static func evictDelistedWindows(from windows: [WindowInfo]) -> [WindowInfo] {
+        guard !windows.isEmpty else { return [] }
+        let snapshot = WindowLiveness.snapshot()
+        return windows.filter { window in
+            guard snapshot.isGone(window) else { return true }
+            DebugLogger.log("evictDelistedWindow", details: "Window: \(window.id), App: \(window.app.localizedName ?? "Unknown") (PID: \(window.app.processIdentifier))")
+            desktopSpaceWindowCacheManager.removeFromCache(pid: window.app.processIdentifier, windowId: window.id)
+            return false
+        }
     }
 
     static func saveWindowOrderFromCache() {
@@ -757,7 +771,7 @@ extension WindowUtil {
 
     static func getAllWindowsOfAllApps() -> [WindowInfo] {
         evictTerminatedApps()
-        let windows = desktopSpaceWindowCacheManager.getAllWindows()
+        let windows = evictDelistedWindows(from: desktopSpaceWindowCacheManager.getAllWindows())
         var filteredWindows = !Defaults[.includeHiddenWindowsInSwitcher]
             ? windows.filter { !$0.isHidden && !$0.isMinimized }
             : windows
@@ -772,7 +786,7 @@ extension WindowUtil {
 
     static func getAllWindowsIgnoringSwitcherFilters() -> [WindowInfo] {
         evictTerminatedApps()
-        return sortWindowsForSwitcher(desktopSpaceWindowCacheManager.getAllWindows())
+        return sortWindowsForSwitcher(evictDelistedWindows(from: desktopSpaceWindowCacheManager.getAllWindows()))
     }
 
     static func getWindowsForFrontmostApp(from windows: [WindowInfo]) -> [WindowInfo] {
@@ -1503,6 +1517,11 @@ extension WindowUtil {
     }
 
     static func updateDesktopSpaceWindowCache(with windowInfo: WindowInfo) {
+        // A discovery pass that started before the app quit must not write its windows back.
+        guard isProcessAlive(windowInfo.app.processIdentifier), isProcessAlive(windowInfo.ownerApp.processIdentifier) else {
+            return
+        }
+
         desktopSpaceWindowCacheManager.updateCache(pid: windowInfo.app.processIdentifier) { windowSet in
             let matchingWindows = windowSet.filter { $0.id == windowInfo.id || $0.axElement == windowInfo.axElement }
             let bestMatch = matchingWindows.reduce(nil as WindowInfo?) { best, window in
