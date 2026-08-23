@@ -113,14 +113,11 @@ struct WindowPreviewInteractionModifier: ViewModifier {
                 windowInfo.app.activate(options: [.activateIgnoringOtherApps])
             }
             onTap?()
-        } else if windowInfo.isMinimized {
-            handleWindowAction(.minimize)
-        } else if windowInfo.isHidden {
-            handleWindowAction(.hide)
-        } else {
-            windowInfo.bringToFront()
-            onTap?()
+            return
         }
+
+        // Restoring a minimized/hidden window is still a switch, so it dismisses like any tap.
+        handleWindowAction(.openAppWindow)
     }
 }
 

@@ -1018,15 +1018,16 @@ struct WindowPreview: View, Equatable {
     }
 
     private func handleWindowTap() {
+        guard appearance.keepPreviewOnHoverActivation else {
+            handleWindowAction(.openAppWindow)
+            return
+        }
         if windowInfo.isMinimized {
             handleWindowAction(.minimize)
         } else if windowInfo.isHidden {
             handleWindowAction(.hide)
         } else {
             windowInfo.bringToFront()
-            if !appearance.keepPreviewOnHoverActivation {
-                onTap?()
-            }
         }
     }
 
