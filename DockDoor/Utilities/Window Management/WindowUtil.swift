@@ -374,9 +374,10 @@ extension WindowUtil {
         guard !windows.isEmpty else { return [] }
         let snapshot = WindowLiveness.snapshot()
         return windows.filter { window in
-            guard snapshot.isGone(window) else { return true }
+            let cachedSince = desktopSpaceWindowCacheManager.cachedSince(pid: window.app.processIdentifier, windowID: window.id)
+            guard snapshot.isGone(window, cachedSince: cachedSince) else { return true }
             DebugLogger.log("evictDelistedWindow", details: "Window: \(window.id), App: \(window.app.localizedName ?? "Unknown") (PID: \(window.app.processIdentifier))")
-            desktopSpaceWindowCacheManager.removeFromCache(pid: window.app.processIdentifier, windowId: window.id)
+            desktopSpaceWindowCacheManager.removeFromCache(pid: window.app.processIdentifier, windowId: window.id, onlyIfCachedSince: cachedSince)
             return false
         }
     }
