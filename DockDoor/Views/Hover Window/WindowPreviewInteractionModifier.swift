@@ -99,7 +99,7 @@ struct WindowPreviewInteractionModifier: ViewModifier {
 
     // MARK: - Tap Handling
 
-    private func handleWindowTap() {
+    func handleWindowTap() {
         if NSEvent.modifierFlags.contains(.shift) {
             WindowUtil.activateAndOpenNewWindow(app: windowInfo.app)
             onTap?()

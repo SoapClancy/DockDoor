@@ -52,6 +52,7 @@
 		4E665A7B0E9F4D458307E40493674B2B /* DockPreviewsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 970D8CBC36D84F14B8E6E83487035CFB /* DockPreviewsSettingsView.swift */; };
 		524C1C716FD24706A7B0D1DE /* TrackpadSwipeDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22D3504B979C44D68BB7875D /* TrackpadSwipeDetectorTests.swift */; };
 		555110B7F7B99C7BD510DBC7 /* NativeTabGroupingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D00D4B366E3CF5338182E065 /* NativeTabGroupingTests.swift */; };
+		FA6910D29D254054A1B698F3 /* WindowPreviewTapRoutingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B92AE982BF47418280E9B670 /* WindowPreviewTapRoutingTests.swift */; };
 		55FCF34F93B7487D989A978E /* WindowGestureRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEE73780A94048F0811D6015 /* WindowGestureRecognizer.swift */; };
 		5B2D3F0C6E7A4B1C9D4E3F20 /* EventTapThread.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1C2E9B4D5F4A0B8C3D2E1F /* EventTapThread.swift */; };
 		5BCC969779654E67A6386C12FC709616 /* Glow.wav in Resources */ = {isa = PBXBuildFile; fileRef = D924F5BAEF564CC1AF84527876E14356 /* Glow.wav */; };
@@ -466,6 +467,7 @@
 		CBBBAA129E24438589330D3B /* WindowSwitcherAppearanceSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowSwitcherAppearanceSection.swift; sourceTree = "<group>"; };
 		CC5D1784E68A4052A122B9019AA9C150 /* WidgetHoverContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetHoverContainer.swift; sourceTree = "<group>"; };
 		D00D4B366E3CF5338182E065 /* NativeTabGroupingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeTabGroupingTests.swift; sourceTree = "<group>"; };
+		B92AE982BF47418280E9B670 /* WindowPreviewTapRoutingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowPreviewTapRoutingTests.swift; sourceTree = "<group>"; };
 		D472118E65414972AEE40B2D /* TrackpadSwitcherSwipeSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackpadSwitcherSwipeSection.swift; sourceTree = "<group>"; };
 		D4E5F6789012345678901234 /* ActiveAppIndicatorDockDetection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveAppIndicatorDockDetection.swift; sourceTree = "<group>"; };
 		D924F5BAEF564CC1AF84527876E14356 /* Glow.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = Glow.wav; sourceTree = "<group>"; };
@@ -673,6 +675,7 @@
 			children = (
 				AA11001122334455AA110055 /* DockLockerGeometryTests.swift */,
 				D00D4B366E3CF5338182E065 /* NativeTabGroupingTests.swift */,
+				B92AE982BF47418280E9B670 /* WindowPreviewTapRoutingTests.swift */,
 				22D3504B979C44D68BB7875D /* TrackpadSwipeDetectorTests.swift */,
 				857A44E5B96B4D7DB218ECD52B9869C4 /* WindowTitlePresentationTests.swift */,
 				EEE5A44714CC42C180F33053 /* SettingsBackupManagerTests.swift */,
@@ -1191,6 +1194,7 @@
 			files = (
 				AA11001122334455AA110066 /* DockLockerGeometryTests.swift in Sources */,
 				555110B7F7B99C7BD510DBC7 /* NativeTabGroupingTests.swift in Sources */,
+				FA6910D29D254054A1B698F3 /* WindowPreviewTapRoutingTests.swift in Sources */,
 				524C1C716FD24706A7B0D1DE /* TrackpadSwipeDetectorTests.swift in Sources */,
 				B44C0A7CAC3348D191AE0B2A6FA9886C /* WindowTitlePresentationTests.swift in Sources */,
 				80D3866B628F4782B1CA25ED /* SettingsBackupManagerTests.swift in Sources */,
