@@ -7,6 +7,25 @@ class SpaceWindowCacheManager {
     private var windowCache: [pid_t: Set<WindowInfo>] = [:]
     private var coordinatorNotificationSuppressionCounts: [pid_t: Int] = [:]
     private let cacheLock = NSLock()
+    // System uptime at which each window id entered its pid's cache. An observation can only
+    // judge windows cached before it started; ones cached during it are judged next time.
+    private var cachedSince: [pid_t: [CGWindowID: TimeInterval]] = [:]
+
+    private func recordMembership(pid: pid_t, windowSet: Set<WindowInfo>) {
+        let ids = Set(windowSet.map(\.id))
+        var stamps = (cachedSince[pid] ?? [:]).filter { ids.contains($0.key) }
+        let now = ProcessInfo.processInfo.systemUptime
+        for id in ids where stamps[id] == nil {
+            stamps[id] = now
+        }
+        cachedSince[pid] = stamps.isEmpty ? nil : stamps
+    }
+
+    func cachedSince(pid: pid_t, windowID: CGWindowID) -> TimeInterval? {
+        cacheLock.lock()
+        defer { cacheLock.unlock() }
+        return cachedSince[pid]?[windowID]
+    }
 
     private func logSuppressedCoordinatorPublish(pid: pid_t, reason: String, oldCount: Int, newCount: Int, depth: Int) {
         DebugLogger.log(
@@ -109,6 +128,7 @@ class SpaceWindowCacheManager {
         defer { cacheLock.unlock() }
         let oldWindowSet = windowCache[pid] ?? []
         windowCache[pid] = windowSet
+        recordMembership(pid: pid, windowSet: windowSet)
 
         let suppressionDepth = coordinatorNotificationSuppressionCounts[pid] ?? 0
         guard suppressionDepth == 0 else {
@@ -157,6 +177,7 @@ class SpaceWindowCacheManager {
         let oldWindowSet = currentWindowSet
         update(&currentWindowSet)
         windowCache[pid] = currentWindowSet
+        recordMembership(pid: pid, windowSet: currentWindowSet)
 
         let suppressionDepth = coordinatorNotificationSuppressionCounts[pid] ?? 0
         guard suppressionDepth == 0 else {
@@ -198,9 +219,12 @@ class SpaceWindowCacheManager {
         notifyCoordinatorOfUpdatedWindows(updatedWindows)
     }
 
-    func removeFromCache(pid: pid_t, windowId: CGWindowID) {
+    /// - Parameter onlyIfCachedSince: skip the removal unless the entry still carries this
+    ///   cache-entry time, so a judgement about an older entry cannot remove a re-added one.
+    func removeFromCache(pid: pid_t, windowId: CGWindowID, onlyIfCachedSince expected: TimeInterval? = nil) {
         cacheLock.lock()
         defer { cacheLock.unlock() }
+        if let expected, cachedSince[pid]?[windowId] != expected { return }
         if var windowSet = windowCache[pid],
            let windowToRemove = windowSet.first(where: { $0.id == windowId })
         {
@@ -210,6 +234,7 @@ class SpaceWindowCacheManager {
             } else {
                 windowCache[pid] = windowSet
             }
+            recordMembership(pid: pid, windowSet: windowSet)
             let suppressionDepth = coordinatorNotificationSuppressionCounts[pid] ?? 0
             guard suppressionDepth == 0 else {
                 logSuppressedCoordinatorPublish(
