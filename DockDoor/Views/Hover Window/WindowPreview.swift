@@ -179,16 +179,17 @@ final class PreviewHoverActionController {
         fullPreviewHoverID = nil
     }
 
-    static func activate(_ windowInfo: WindowInfo, keepPreview: Bool, handleWindowAction: (WindowAction) -> Void, onTap: (() -> Void)?) {
+    static func activate(_ windowInfo: WindowInfo, keepPreview: Bool, handleWindowAction: (WindowAction) -> Void) {
+        guard keepPreview else {
+            handleWindowAction(.openAppWindow)
+            return
+        }
         if windowInfo.isMinimized {
             handleWindowAction(.minimize)
         } else if windowInfo.isHidden {
             handleWindowAction(.hide)
         } else {
             windowInfo.bringToFront()
-            if !keepPreview {
-                onTap?()
-            }
         }
     }
 
@@ -1008,8 +1009,7 @@ struct WindowPreview: View, Equatable {
         PreviewHoverActionController.activate(
             windowInfo,
             keepPreview: appearance.keepPreviewOnHoverActivation,
-            handleWindowAction: handleWindowAction,
-            onTap: onTap
+            handleWindowAction: handleWindowAction
         )
     }
 

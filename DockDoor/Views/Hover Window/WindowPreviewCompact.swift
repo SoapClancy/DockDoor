@@ -246,8 +246,7 @@ struct WindowPreviewCompact: View, Equatable {
             PreviewHoverActionController.activate(
                 windowInfo,
                 keepPreview: appearance.keepPreviewOnHoverActivation,
-                handleWindowAction: handleWindowAction,
-                onTap: onTap
+                handleWindowAction: handleWindowAction
             )
         }
     }
